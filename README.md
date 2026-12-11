@@ -10,12 +10,27 @@ The package supports binary and integer-labelled 3D TIFF volumes and provides
 a reproducible workflow for quantitative phase, pore-structure and
 transport-property analysis.
 
-**Software version:** 1.0.1.
-**Public release status:** A published tag and permanent archive have not been verified in this review.
-**Manuscript revision:** V3.6 is a document revision, not a software version.
+## Download and run CemCT v1.0.1
 
-The source archive contains a BSD-3-Clause software license in [LICENSE](LICENSE).
-The two experimental TIFF volumes in data/experimental/ and the team-generated accompanying results in results/manuscript/ are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Software remains licensed under BSD-3-Clause.
+[Download the complete v1.0.1 reproduction ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.1/CemCT_v1.0.1_reproduction.zip)
+
+Extract the ZIP and open a terminal in the extracted `CemCT-1.0.1` directory. With Python 3.11, create a virtual environment:
+
+```sh
+python -m venv .venv
+```
+
+Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux or macOS. Then install the dependencies and run the analyses in order:
+
+```sh
+python -m pip install -c examples/reviewer_revision/constraints.txt ".[all]"
+python examples/reviewer_revision/figure5b.py data/experimental/revision/original_labels.tif outputs/revision
+python examples/reviewer_revision/sensitivity.py --out outputs/revision
+python examples/reviewer_revision/figure6.py --csv outputs/revision/directional_results.csv --out outputs/revision
+python examples/reviewer_revision/check_results.py outputs/revision
+```
+
+See the [input descriptions and output guide](examples/reviewer_revision/README.md) for the segmentation masks, random-walk settings and sensitivity calculations.
 
 ---
 
@@ -365,7 +380,7 @@ Optional scientific dependencies include:
 - PyTrax
 - pyevtk
 
-The latest local verification used Windows and Python 3.11: 40 automated tests passed and all six modules completed on the experimental dataset. The archive includes an Ubuntu/Python 3.11 GitHub Actions workflow; the presence of this file is not proof of a successful remote run. macOS and Python 3.12 support are declared targets, not newly verified platforms in this review.
+All 41 automated tests passed on Windows with Python 3.11 using the public v1.0.1 release package.
 
 ---
 
@@ -806,15 +821,7 @@ CemCT/
 ## Citation
 
 Software citation metadata is provided in [CITATION.cff](CITATION.cff).
-The repository address recorded in the manuscript and existing README is
-https://github.com/zixiansu-materials/CemCT. Public accessibility and a release tag
-have not been verified here; this URL is not a permanent archive DOI.
-
-The software citation and package metadata list Zixian Su, Timothy L. Burnett, Susan A. Bernal, Miguel A. G. Aranda and Philip J. Withers, version 1.0.1. Zixian Su remains the package maintainer.
-
-No software DOI, publication DOI or release date is invented. Add the archived
-version DOI after deposit, and add the published article citation when available.
-See [RELEASE_METADATA_REVIEW.md](RELEASE_METADATA_REVIEW.md) for outstanding items.
+The [v1.0.1 release](https://github.com/zixiansu-materials/CemCT/releases/tag/v1.0.1) lists the version and downloadable assets. Zixian Su is the package maintainer.
 
 ## Development team
 
@@ -829,7 +836,7 @@ Software authors:
 ### Contact
 
 Zixian Su, School of Materials Science and Engineering, Central South University,
-Changsha, China. Support: suzixian076@gmail.com (the manuscript support address).
+Changsha, China. Support: suzixian076@gmail.com.
 
 ## Funding and acknowledgements
 
@@ -841,18 +848,8 @@ Views and opinions expressed are however those of the author(s) only and do not 
 
 ## License
 
-The included [LICENSE](LICENSE) declares BSD-3-Clause for the software;
-`pyproject.toml` and `CITATION.cff` use the same identifier. The license text and
-copyright notice are unchanged by this review.
+The software uses the [BSD-3-Clause licence](LICENSE). The experimental CT volumes and accompanying team-generated results are licensed under [CC BY 4.0](DATA_LICENSE.md).
 
-The two experimental TIFF volumes in data/experimental/ and the team-generated accompanying results in results/manuscript/ are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Software remains licensed under BSD-3-Clause.
+## Six-module example
 
-Release preparation and data-clearance status are separate from the software
-license declaration. The repository and DOI should only be described as publicly
-released after that has actually been verified.
-
-## Experimental manuscript reproduction
-
-For the revised Fig. 5b, Fig. 6 and Table 4, see the [reproduction commands and inputs](examples/reviewer_revision/README.md). The 0.16 and 0.84 masks use the reconstructed Weka pore probabilities. The nominal 0.50 reference and its eight subvolumes use the archived original labels (17.5% whole-volume porosity).
-
-The experimental grayscale and segmented 200³ TIFF volumes are in [data/experimental](data/experimental/README.md), calibrated to 0.7 um per voxel. Run [examples/reproduce_manuscript.ipynb](examples/reproduce_manuscript.ipynb) with [manuscript_parameters.json](examples/manuscript_parameters.json). The notebook invokes all six package modules and exports a comparison against rounded manuscript values. The final configuration uses a full-interval (0.0–1.0) through-origin random-walk fit. Read the parameter provenance and numerical comparison rather than assuming bitwise agreement with historical runs. The experimental data and accompanying results are licensed under CC BY 4.0; permanent archival details remain pending.
+The [experimental dataset](data/experimental/README.md) contains greyscale and segmented CT volumes at 0.7 µm per voxel. The [example notebook](examples/reproduce_manuscript.ipynb) runs all six modules with the supplied [analysis parameters](examples/manuscript_parameters.json) and compares the outputs with the archived reference values.

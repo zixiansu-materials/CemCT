@@ -1,26 +1,37 @@
-# Reproduce the SoftwareX revision
+# Reproduce the experimental transport analyses
 
-Run the commands below from the root of the reviewer-revisions checkout. Use Python 3.11 with a fresh virtual environment. On Windows activate it with `.venv\Scripts\activate`; on Linux use `source .venv/bin/activate`.
+[Download the complete v1.0.1 reproduction ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.1/CemCT_v1.0.1_reproduction.zip)
 
-    python -m venv .venv
-    # Activate the environment before the next command.
-    python -m pip install -c examples/reviewer_revision/constraints.txt ".[all]"
+Extract the ZIP and open a terminal in the extracted `CemCT-1.0.1` directory. With Python 3.11, create a virtual environment:
 
-## Inputs
+```sh
+python -m venv .venv
+```
 
-The four complete TIFF volumes in `data/experimental/revision/` share a 200 × 200 × 200 voxel grid (Z,Y,X; 0.7 µm isotropic). The two binary masks encode pore as 1 and solid as 0. They were generated using inclusive thresholds of 0.16 and 0.84 on the reconstructed Weka pore scores. The 0.50 reference is the archived three-phase segmentation (pore label 2). Fig. 5b and all eight subvolumes use this original segmentation.
+Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux or macOS. Then install the dependencies and run the analyses in order:
 
-Fig. 6(a) displays the continuous Weka pore scores from `pore_probability.tif` alongside the three masks. These scores were reconstructed during revision using the original greyscale CT and archived labels.
+```sh
+python -m pip install -c examples/reviewer_revision/constraints.txt ".[all]"
+python examples/reviewer_revision/figure5b.py data/experimental/revision/original_labels.tif outputs/revision
+python examples/reviewer_revision/sensitivity.py --out outputs/revision
+python examples/reviewer_revision/figure6.py --csv outputs/revision/directional_results.csv --out outputs/revision
+python examples/reviewer_revision/check_results.py outputs/revision
+```
 
-## Commands
+Use a new output directory for each run. The last command checks the calculated values against the supplied reference results.
 
-Run from the repository root, writing results to a new output directory.
+## Segmentation inputs
 
-    python examples/reviewer_revision/figure5b.py "data/experimental/revision/original_labels.tif" outputs/revision
-    python examples/reviewer_revision/sensitivity.py --out outputs/revision
-    python examples/reviewer_revision/figure6.py --csv outputs/revision/directional_results.csv --out outputs/revision
-    python examples/reviewer_revision/check_results.py outputs/revision
+The four TIFF volumes in `data/experimental/revision/` share a 200 × 200 × 200 voxel grid in Z, Y, X order with 0.7 µm isotropic spacing.
 
-Fig. 5b runs three independent ensembles (seeds 91, 92 and 93), each with 20,000 walkers and 1,280,000 steps. The streaming walk stores the axial MSD every ten steps. The full-trajectory fits use zero intercept and physical X/Y/Z order. The bars use the mean and sample SD of the three fits. The program writes per-seed fits, averaged curves and the panel. Allow time for 76.8 billion proposed walker moves.
+| Input | Use |
+| --- | --- |
+| `original_labels.tif` | Archived three-phase segmentation. Label 2 identifies pores (17.5% of the volume). These labels supply the nominal 0.50 reference, the random-walk domain and the eight subvolumes. |
+| `pore_probability.tif` | Continuous Weka pore scores reconstructed from the original greyscale volume and archived labels. Used for the probability image and to derive the two alternative masks. |
+| `pore_016.tif`, `pore_084.tif` | Binary pore masks obtained by applying inclusive thresholds of 0.16 and 0.84 to the scores. Pore voxels are 1 and solid voxels are 0. |
 
-The sensitivity calculation runs the CemCT diffusion and pore-network solvers on the original volume, the two alternative masks, and eight non-overlapping 100³ subvolumes from the original labels. Each volume has its own six-neighbour connectivity analysis. Table 4 reports whole-volume values. Fig. 6b uses the matching original axis as the denominator for relative changes. Fig. 6c shows Z-direction permeability in subvolumes numbered with X varying fastest. Permeability in Table 4 is expressed in units of 10⁻¹⁵ m².
+## Calculations and outputs
+
+The random-walk calculation uses three independent seeds (91, 92 and 93), each with 20,000 walkers and 1,280,000 steps. It records axial mean-square displacement every ten steps and fits the full trajectory through the origin. The output directory contains the per-seed X, Y and Z tortuosities, the averaged displacement curves and a plot showing the mean and sample standard deviation across runs. Allow time for 76.8 billion proposed walker moves.
+
+The sensitivity calculation evaluates diffusion and pore-network permeability on three full-volume masks and eight non-overlapping 100³ subvolumes of the archived segmentation. Six-neighbour connectivity is recalculated for each volume. Relative changes use the original full-volume result for the same axis as the denominator. Subvolume IDs run from 1 to 8 with X varying fastest. The outputs include directional results in `directional_results.csv`, a whole-volume summary with permeability in units of 10⁻¹⁵ m², and plots of threshold sensitivity and subvolume Z permeability.
