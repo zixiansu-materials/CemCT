@@ -10,30 +10,6 @@ The package supports binary and integer-labelled 3D TIFF volumes and provides
 a reproducible workflow for quantitative phase, pore-structure and
 transport-property analysis.
 
-## Download and run CemCT v1.0.1
-
-[Download the complete v1.0.1 reproduction ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.1/CemCT_v1.0.1_reproduction.zip)
-
-Extract the ZIP and open a terminal in the extracted `CemCT-1.0.1` directory. With Python 3.11, create a virtual environment:
-
-```sh
-python -m venv .venv
-```
-
-Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux or macOS. Then install the dependencies and run the analyses in order:
-
-```sh
-python -m pip install -c examples/reviewer_revision/constraints.txt ".[all]"
-python examples/reviewer_revision/figure5b.py data/experimental/revision/original_labels.tif outputs/revision
-python examples/reviewer_revision/sensitivity.py --out outputs/revision
-python examples/reviewer_revision/figure6.py --csv outputs/revision/directional_results.csv --out outputs/revision
-python examples/reviewer_revision/check_results.py outputs/revision
-```
-
-See the [input descriptions and output guide](examples/reviewer_revision/README.md) for the segmentation masks, random-walk settings and sensitivity calculations.
-
----
-
 ## Overview
 
 Quantitative analysis of segmented XRµCT datasets commonly requires multiple
