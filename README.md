@@ -553,11 +553,7 @@ print(permeability_results["summary"])
 
 ## Demonstration notebook
 
-The complete demonstration workflow is located at:
-
-```text
-examples/CemCT_Demonstration.ipynb
-```
+[Open the CemCT demonstration notebook](examples/CemCT_Demonstration.ipynb).
 
 The notebook demonstrates:
 
