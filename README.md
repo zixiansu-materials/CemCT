@@ -853,4 +853,6 @@ released after that has actually been verified.
 
 ## Experimental manuscript reproduction
 
+For the revised Fig. 5b, Fig. 6 and Table 4, see the [reproduction commands and inputs](examples/reviewer_revision/README.md). The 0.16 and 0.84 masks use the reconstructed Weka pore probabilities. The nominal 0.50 reference and its eight subvolumes use the archived original labels (17.5% whole-volume porosity).
+
 The experimental grayscale and segmented 200³ TIFF volumes are in [data/experimental](data/experimental/README.md), calibrated to 0.7 um per voxel. Run [examples/reproduce_manuscript.ipynb](examples/reproduce_manuscript.ipynb) with [manuscript_parameters.json](examples/manuscript_parameters.json). The notebook invokes all six package modules and exports a comparison against rounded manuscript values. The final configuration uses a full-interval (0.0–1.0) through-origin random-walk fit. Read the parameter provenance and numerical comparison rather than assuming bitwise agreement with historical runs. The experimental data and accompanying results are licensed under CC BY 4.0; permanent archival details remain pending.
