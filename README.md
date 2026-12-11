@@ -10,7 +10,7 @@ The package supports binary and integer-labelled 3D TIFF volumes and provides
 a reproducible workflow for quantitative phase, pore-structure and
 transport-property analysis.
 
-**Software version:** 1.0.0 (working snapshot for the planned v1.0.0 release).
+**Software version:** 1.0.1.
 **Public release status:** A published tag and permanent archive have not been verified in this review.
 **Manuscript revision:** V3.6 is a document revision, not a software version.
 
@@ -810,7 +810,7 @@ The repository address recorded in the manuscript and existing README is
 https://github.com/zixiansu-materials/CemCT. Public accessibility and a release tag
 have not been verified here; this URL is not a permanent archive DOI.
 
-The software citation and package metadata list Zixian Su, Timothy L. Burnett, Susan A. Bernal, Miguel A. G. Aranda and Philip J. Withers, version 1.0.0. Zixian Su remains the package maintainer.
+The software citation and package metadata list Zixian Su, Timothy L. Burnett, Susan A. Bernal, Miguel A. G. Aranda and Philip J. Withers, version 1.0.1. Zixian Su remains the package maintainer.
 
 No software DOI, publication DOI or release date is invented. Add the archived
 version DOI after deposit, and add the published article citation when available.
