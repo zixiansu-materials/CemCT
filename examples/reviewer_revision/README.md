@@ -8,9 +8,9 @@ Run the commands below from the root of the reviewer-revisions checkout. Use Pyt
 
 ## Inputs
 
-The three complete TIFF volumes in `data/experimental/revision/` share a 200 × 200 × 200 voxel grid (Z,Y,X; 0.7 µm isotropic). The two binary masks encode pore as 1 and solid as 0. They were generated using inclusive thresholds of 0.16 and 0.84 on the reconstructed Weka pore scores. The 0.50 reference is the archived three-phase segmentation (pore label 2). Fig. 5b and all eight subvolumes use this original segmentation.
+The four complete TIFF volumes in `data/experimental/revision/` share a 200 × 200 × 200 voxel grid (Z,Y,X; 0.7 µm isotropic). The two binary masks encode pore as 1 and solid as 0. They were generated using inclusive thresholds of 0.16 and 0.84 on the reconstructed Weka pore scores. The 0.50 reference is the archived three-phase segmentation (pore label 2). Fig. 5b and all eight subvolumes use this original segmentation.
 
-The public Fig. 6 script draws the three segmentation views of panel (a) and both quantitative panels. The continuous probability image shown in the article requires the separate original score volume.
+Fig. 6(a) displays the continuous Weka pore scores from `pore_probability.tif` alongside the three masks. These scores were reconstructed during revision using the original greyscale CT and archived labels.
 
 ## Commands
 

@@ -21,8 +21,9 @@ for name in ("csv", "out"):
     p.add_argument("--" + name, type=Path, required=True)
 args = p.parse_args()
 args.out.mkdir(exist_ok=True, parents=True)
-from revision_inputs import load_masks
+from revision_inputs import DATA, load_masks
 low, pore, high = load_masks()
+prob = tifffile.imread(DATA / "pore_probability.tif")
 data = pd.read_csv(args.csv)
 z = 100
 blue = "#2166ac"
@@ -123,7 +124,7 @@ roi = np.s_[z, y : y + 60, x : x + 60]
 print("ROI zero-based Z,Y,X:", z, y, x)
 fig = plt.figure(figsize=(8.45, 5.5))
 top = fig.add_gridspec(
-    1, 3, left=0.07, right=0.965, bottom=0.576, top=0.829, wspace=0.12
+    1, 4, left=0.07, right=0.965, bottom=0.576, top=0.829, wspace=0.12
 )
 fig.text(
     0.046,
@@ -140,16 +141,20 @@ fig.text(
 )
 for j, (img, name) in enumerate(
     [
+        (prob[roi], "Weka pore\nprobability"),
         (low[roi], "Lower threshold\nP(pore) ≥ 0.16"),
         (pore[roi], "Original labels\n0.50 reference"),
         (high[roi], "Higher threshold\nP(pore) ≥ 0.84"),
     ]
 ):
     a = fig.add_subplot(top[0, j])
-    show(a, img, binary, 0, 1)
+    show(a, img, "viridis" if j == 0 else binary, 0, 1)
     a.set_title(name, fontsize=8.2)
     if j == 0:
         scale(a, 10, 60, "white")
+        cax = a.inset_axes([0.06, -0.15, 0.88, 0.05])
+        fig.colorbar(a.images[0], cax=cax, orientation="horizontal", ticks=[0, 0.5, 1])
+        cax.tick_params(labelsize=7, pad=1)
 fig.text(0.046, 0.46, "(b)  Full-volume sensitivity", fontsize=10, weight="bold")
 fig.text(0.508, 0.46, "(c)  Subvolume permeability", fontsize=10, weight="bold")
 a = fig.add_axes([0.128, 0.143, 0.317, 0.281])
