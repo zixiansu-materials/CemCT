@@ -10,7 +10,7 @@ The package supports binary and integer-labelled 3D TIFF volumes and provides
 a reproducible workflow for quantitative phase, pore-structure and
 transport-property analysis.
 
-**Software version:** 1.0.0 (working snapshot for the planned v1.0.0 release).
+**Software version:** 1.0.1.
 **Public release status:** A published tag and permanent archive have not been verified in this review.
 **Manuscript revision:** V3.6 is a document revision, not a software version.
 
@@ -810,7 +810,7 @@ The repository address recorded in the manuscript and existing README is
 https://github.com/zixiansu-materials/CemCT. Public accessibility and a release tag
 have not been verified here; this URL is not a permanent archive DOI.
 
-The software citation and package metadata list Zixian Su, Timothy L. Burnett, Susan A. Bernal, Miguel A. G. Aranda and Philip J. Withers, version 1.0.0. Zixian Su remains the package maintainer.
+The software citation and package metadata list Zixian Su, Timothy L. Burnett, Susan A. Bernal, Miguel A. G. Aranda and Philip J. Withers, version 1.0.1. Zixian Su remains the package maintainer.
 
 No software DOI, publication DOI or release date is invented. Add the archived
 version DOI after deposit, and add the published article citation when available.
@@ -852,5 +852,7 @@ license declaration. The repository and DOI should only be described as publicly
 released after that has actually been verified.
 
 ## Experimental manuscript reproduction
+
+For the revised Fig. 5b, Fig. 6 and Table 4, see the [reproduction commands and inputs](examples/reviewer_revision/README.md). The 0.16 and 0.84 masks use the reconstructed Weka pore probabilities. The nominal 0.50 reference and its eight subvolumes use the archived original labels (17.5% whole-volume porosity).
 
 The experimental grayscale and segmented 200³ TIFF volumes are in [data/experimental](data/experimental/README.md), calibrated to 0.7 um per voxel. Run [examples/reproduce_manuscript.ipynb](examples/reproduce_manuscript.ipynb) with [manuscript_parameters.json](examples/manuscript_parameters.json). The notebook invokes all six package modules and exports a comparison against rounded manuscript values. The final configuration uses a full-interval (0.0–1.0) through-origin random-walk fit. Read the parameter provenance and numerical comparison rather than assuming bitwise agreement with historical runs. The experimental data and accompanying results are licensed under CC BY 4.0; permanent archival details remain pending.

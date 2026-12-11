@@ -21,7 +21,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cemct"
-version = "1.0.0"
+version = "1.0.1"
 
 description = "An open-source post-segmentation XRmicroCT data analysis package for cementitious materials."
 

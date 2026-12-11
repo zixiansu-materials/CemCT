@@ -168,9 +168,9 @@ def _fit_tortuosity(
         np.dot(fit_time, fit_displacement) / denominator
     )
 
-    if not np.isfinite(slope) or slope <= 0:
+    if not np.isfinite(slope) or slope < 0:
         raise RuntimeError(
-            "Random-walk MSD fitting returned a non-positive or "
+            "Random-walk MSD fitting returned a negative or "
             "non-finite slope."
         )
 
@@ -194,7 +194,8 @@ def _fit_tortuosity(
     else:
         coefficient_of_determination = np.nan
 
-    tortuosity = 1.0 / slope
+    # A confined axis can have exactly zero MSD throughout the fit.
+    tortuosity = np.inf if slope == 0 else 1.0 / slope
 
     return {
         "slope": slope,

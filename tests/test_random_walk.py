@@ -146,6 +146,28 @@ def test_connected_label_pipeline(monkeypatch):
     assert result["summary"]["X_connectivity"] == pytest.approx(1.0)
 
 
+def test_single_voxel_wide_channel_preserves_longitudinal_result():
+    """Run the actual walker on an X-spanning line embedded in 3D."""
+    volume = np.zeros((5, 5, 16), dtype=np.uint8)
+    volume[2, 2, :] = 1
+    result = calculate_connected_random_walk(
+        volume=volume,
+        phase_label=1,
+        connectivity_mode="X",
+        number_of_steps=100,
+        number_of_walkers=128,
+        stride=5,
+        deterministic_seed=True,
+    )
+    fits = result["fit_results"]
+    assert 0 < fits["X"]["slope"] < np.inf
+    assert fits["X"]["tortuosity"] == pytest.approx(1 / fits["X"]["slope"])
+    for axis in ("Y", "Z"):
+        assert fits[axis]["slope"] == 0
+        assert np.isposinf(fits[axis]["tortuosity"])
+        assert np.isnan(fits[axis]["r_squared"])
+
+
 def test_empty_mask_raises_error():
     """An empty transport mask should be rejected."""
 
