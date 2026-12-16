@@ -1,6 +1,6 @@
 # Reproduce the experimental transport analyses
 
-These commands use the current [main branch ZIP](https://github.com/zixiansu-materials/CemCT/archive/refs/heads/main.zip). Extract it and open a terminal in `CemCT-main`. The [v1.0.1 reproduction ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.1/CemCT_v1.0.1_reproduction.zip) retains the original filenames. If you downloaded that release, follow the instructions inside it.
+Download the [complete v1.0.2 ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.2/CemCT_v1.0.2_reproduction.zip), extract it and open a terminal in `CemCT-1.0.2`. The reference outputs are in `results/reproduction/`.
 
 For an interactive example, open [CemCT_Experimental_Example.ipynb](../CemCT_Experimental_Example.ipynb). The notebook and the commands below use the same random-walk script and [parameters](../experimental_parameters.json).
 

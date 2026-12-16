@@ -31,7 +31,7 @@ from cemct.export import (
     export_metadata_json,
     export_scalar_volume,
 )
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "analyse_connectivity",

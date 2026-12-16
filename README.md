@@ -793,7 +793,7 @@ CemCT/
 ## Citation
 
 Software citation metadata is provided in [CITATION.cff](CITATION.cff).
-The [v1.0.1 release](https://github.com/zixiansu-materials/CemCT/releases/tag/v1.0.1) lists the version and downloadable assets. Zixian Su is the package maintainer.
+The [v1.0.2 release](https://github.com/zixiansu-materials/CemCT/releases/tag/v1.0.2) lists the version and downloadable assets. Zixian Su is the package maintainer.
 
 ## Development team
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.2
+
+- Align the experimental notebook with the three long random walks and include the [reproduction scripts](examples/reproduction/README.md) and [outputs](results/reproduction/).
+
 ## v1.0.1
 
 - Preserve longitudinal random-walk fits when transverse displacement is zero.
