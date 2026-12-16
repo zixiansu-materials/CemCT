@@ -1,7 +1,8 @@
-"""Recompute Fig. 5b from the three independent random walks."""
+"""Estimate directional tortuosity from independent random walks."""
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -39,7 +40,7 @@ def advance(mask, pos, sign, disp, initial, moves, offset, stride, msd):
                     msd[t // stride, a] += delta * delta
 
 
-def walk(mask, seed, steps, nw=3000, stride=10):
+def walk(mask, seed, steps, nw, stride):
     rng = np.random.RandomState(seed)
     coords = np.argwhere(mask)
     pos = coords[rng.choice(len(coords), nw, replace=False)].copy()
@@ -67,16 +68,25 @@ if (
     raise ValueError("Expected archived three-phase labels")
 out = args.out
 out.mkdir(parents=True, exist_ok=True)
-mask = analyse_connectivity(tifffile.imread(args.labels), phase_label=2)["masks"][
-    "through_connected_any_direction"
-]
-steps = 1_280_000
-time = np.arange(0, steps, 10, dtype=float)
-seeds = [91, 92, 93]
+config_path = Path(__file__).resolve().parents[1] / "experimental_parameters.json"
+config = json.loads(config_path.read_text(encoding="utf-8"))
+params = config["random_walk"]
+steps = params["number_of_steps"]
+stride = params["stride"]
+seeds = params["seeds"]
+if stride <= 0 or steps <= stride or steps % stride:
+    raise ValueError("Use a positive stride that divides the walk into at least two intervals.")
+if len(set(seeds)) != len(seeds) or len(seeds) < 2:
+    raise ValueError("At least two distinct seeds are required for the sample SD.")
+mask = analyse_connectivity(
+    tifffile.imread(args.labels), phase_label=config["phase_label"]
+)["masks"]["through_connected_any_direction"]
+time = np.arange(0, steps, stride, dtype=float)
 
 
 def calculate(seed):
-    return 3 * walk(mask, seed, steps, nw=20_000)[:, ::-1]
+    # Scale the axial MSD by three and convert array order ZYX to XYZ.
+    return 3 * walk(mask, seed, steps, params["number_of_walkers"], stride)[:, ::-1]
 
 
 with ThreadPoolExecutor(3) as pool:

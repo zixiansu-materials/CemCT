@@ -3,7 +3,7 @@
 ## v1.0.1
 
 - Preserve longitudinal random-walk fits when transverse displacement is zero.
-- Add the segmentation inputs, scripts and numerical checks for revised Fig. 5b, Fig. 6 and Table 4. See [reproduction instructions](examples/reviewer_revision/README.md).
+- Add the segmentation inputs, scripts and numerical checks for revised Fig. 5b, Fig. 6 and Table 4. See [reproduction instructions](examples/reproduction/README.md).
 
 ## Unreleased preparation for v1.0.0
 

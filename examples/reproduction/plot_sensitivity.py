@@ -1,4 +1,4 @@
-"""Rebuild Fig. 6 from CT stacks (Z,Y,X) and the fixed-threshold R5.3 results.
+"""Plot CT sections, threshold sensitivity and subvolume results.
 Run after sensitivity.py using its directional_results.csv and the same TIFF inputs.
 """
 

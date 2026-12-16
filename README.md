@@ -824,4 +824,4 @@ The software uses the [BSD-3-Clause licence](LICENSE). The experimental CT volum
 
 ## Six-module example
 
-The [experimental dataset](data/experimental/README.md) contains greyscale and segmented CT volumes at 0.7 µm per voxel. The [example notebook](examples/reproduce_manuscript.ipynb) runs all six modules with the supplied [analysis parameters](examples/manuscript_parameters.json) and compares the outputs with the archived reference values.
+The [experimental dataset](data/experimental/README.md) contains greyscale and segmented CT volumes at 0.7 µm per voxel. The [example notebook](examples/CemCT_Experimental_Example.ipynb) runs all six modules with the supplied [analysis parameters](examples/experimental_parameters.json) and compares the outputs with the reference values. For command-line runs, see the [transport and sensitivity guide](examples/reproduction/README.md).

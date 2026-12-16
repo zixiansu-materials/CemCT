@@ -1,0 +1,49 @@
+{
+  "voxel_size_um": 0.7,
+  "phase_label": 2,
+  "phases": {
+    "0": "Unreacted slag",
+    "1": "Reaction products",
+    "2": "Resolved capillary pores"
+  },
+  "pore_size": {
+    "number_of_bins": 30,
+    "method": "dt",
+    "sizes": 25
+  },
+  "diffusion": {
+    "directions": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "solver_tolerance": 1e-10,
+    "maximum_iterations": 5000
+  },
+  "random_walk": {
+    "number_of_steps": 1280000,
+    "number_of_walkers": 20000,
+    "stride": 10,
+    "seeds": [
+      91,
+      92,
+      93
+    ]
+  },
+  "permeability": {
+    "directions": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "boundary_width": 3,
+    "dynamic_viscosity_pa_s": 1.0,
+    "inlet_pressure_pa": 1.0,
+    "outlet_pressure_pa": 0.0,
+    "accuracy": "standard",
+    "sigma": 0.4,
+    "r_max": 4,
+    "solver_tolerance": 1e-10,
+    "maximum_iterations": 5000
+  }
+}

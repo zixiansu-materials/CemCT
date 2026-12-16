@@ -1,8 +1,10 @@
 # Reproduce the experimental transport analyses
 
-[Download the complete v1.0.1 reproduction ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.1/CemCT_v1.0.1_reproduction.zip)
+These commands use the current [main branch ZIP](https://github.com/zixiansu-materials/CemCT/archive/refs/heads/main.zip). Extract it and open a terminal in `CemCT-main`. The [v1.0.1 reproduction ZIP](https://github.com/zixiansu-materials/CemCT/releases/download/v1.0.1/CemCT_v1.0.1_reproduction.zip) retains the original filenames. If you downloaded that release, follow the instructions inside it.
 
-Extract the ZIP and open a terminal in the extracted `CemCT-1.0.1` directory. With Python 3.11, create a virtual environment:
+For an interactive example, open [CemCT_Experimental_Example.ipynb](../CemCT_Experimental_Example.ipynb). The notebook and the commands below use the same random-walk script and [parameters](../experimental_parameters.json).
+
+With Python 3.11, create a virtual environment:
 
 ```sh
 python -m venv .venv
@@ -11,14 +13,14 @@ python -m venv .venv
 Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux or macOS. Then install the dependencies and run the analyses in order:
 
 ```sh
-python -m pip install -c examples/reviewer_revision/constraints.txt ".[all]"
-python examples/reviewer_revision/figure5b.py data/experimental/revision/original_labels.tif outputs/revision
-python examples/reviewer_revision/sensitivity.py --out outputs/revision
-python examples/reviewer_revision/figure6.py --csv outputs/revision/directional_results.csv --out outputs/revision
-python examples/reviewer_revision/check_results.py outputs/revision
+python -m pip install -c examples/reproduction/constraints.txt ".[all]"
+python examples/reproduction/random_walk.py data/experimental/revision/original_labels.tif outputs/revision
+python examples/reproduction/sensitivity.py --out outputs/revision
+python examples/reproduction/plot_sensitivity.py --csv outputs/revision/directional_results.csv --out outputs/revision
+python examples/reproduction/check_results.py outputs/revision
 ```
 
-Use a new output directory for each run. The last command checks the calculated values against the supplied reference results.
+If you ran the notebook, you can skip the random-walk command by copying `fig5b_by_seed.csv` and `fig5b_msd.csv` from that run’s `random_walk/` directory into a new `outputs/revision/` directory. Use a new output directory for each run. The last command checks the calculated values against the supplied reference results.
 
 ## Segmentation inputs
 

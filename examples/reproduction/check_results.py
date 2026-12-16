@@ -1,4 +1,4 @@
-"""Check all plotted directional results, the 3 seeds and manuscript rounding."""
+"""Check all plotted directional results, the three seeds and rounded reference values."""
 
 from pathlib import Path
 import argparse

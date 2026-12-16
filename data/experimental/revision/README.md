@@ -11,4 +11,4 @@ The continuous `pore_probability.tif` contains Weka pore scores reconstructed fo
 | original_labels.tif | `82f6be5dc593fa0476784d327d7f2f63fc65bac639f0f157b129cd5a18ad2358` |
 | pore_084.tif | `3a6409cf0352423930eeea886b9a9b1b1bbc34280ff1ec1f0c6c2c242a6b8f42` |
 
-See the [experimental data licence](../../../DATA_LICENSE.md) and [reproduction instructions](../../../examples/reviewer_revision/README.md).
+See the [experimental data licence](../../../DATA_LICENSE.md) and [reproduction instructions](../../../examples/reproduction/README.md).

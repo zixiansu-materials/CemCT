@@ -1,4 +1,4 @@
-"""R5.3: whole-volume threshold sensitivity and eight original-label octants."""
+"""Whole-volume threshold sensitivity and eight original-label octants."""
 
 import argparse, hashlib, itertools, gc
 from pathlib import Path

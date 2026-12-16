@@ -1,6 +1,6 @@
-# Experimental CT data for the CemCT manuscript
+# Experimental CT data
 
-These files were supplied by Zixian Su for the 14-day sodium-sulfate-activated slag paste example in CemCT_SoftwareX_V3.5.
+The sample is a sodium-sulfate-activated slag paste cured for 14 days.
 
 | File | Content | Type |
 |---|---|---|
@@ -13,7 +13,7 @@ Labels: 0 = unreacted slag; 1 = reaction products; 2 = resolved capillary pores.
 
 The original files contained approximately 0.529233 um spatial calibration. Following the data owner's confirmation, only X/Y resolution, Z spacing and the unit text were corrected to 0.7 um. Every voxel value, dtype and array shape was verified unchanged. No resampling or relabelling was performed. The original filenames are retained. manifest.json records SHA-256 checksums of these corrected copies.
 
-Run examples/reproduce_manuscript.ipynb using examples/manuscript_parameters.json. The grayscale data are included for inspection; calculations use the segmented volume. The final reproduction configuration is explicitly recorded in the parameter file and notebook, including a full-interval (0.0–1.0) through-origin random-walk fit. The grayscale data, voxel counts and numerical comparison outputs make the reproduction inspectable; matching rounded values alone does not prove undocumented historical settings.
+Run the [experimental notebook](../../examples/CemCT_Experimental_Example.ipynb) with the supplied [parameters](../../examples/experimental_parameters.json). The greyscale volume is provided for inspection. All calculations use the segmented volume. The [transport guide](../../examples/reproduction/README.md) describes the three long random walks and the sensitivity analysis. The older results in `results/manuscript/` used shorter walks.
 
 ## Data ownership and licensing
 
